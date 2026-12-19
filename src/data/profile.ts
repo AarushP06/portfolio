@@ -114,16 +114,21 @@ export const projects: Project[] = [
     id: "eventticketing",
     name: "Event Ticketing",
     year: "2026",
-    status: "in-progress",
+    status: "shipped",
     summary:
-      "Event ticketing web app built for the Cloud Computing & Security course. I built the frontend and implemented the remaining backend features.",
-    stack: ["C#", "ASP.NET Core MVC", "EF Core", "Azure"],
-    role: "Frontend lead + backend features · team of 3.",
+      "Event booking platform: an ASP.NET Core MVC frontend that calls a separate Web API for events and reservations, with approval, cancellation and calendar views. Deployed on Azure.",
+    stack: ["C#", "ASP.NET Core MVC", "Web API", "EF Core", "SQL Server", "Docker", "Azure", "Bicep", "xUnit"],
+    role: "Frontend lead, plus the remaining backend features · team of 3.",
     securityNotes: [
-      "Authentication and role-based authorization", // VERIFY
-      "Deployed to Azure App Service with Azure SQL", // VERIFY (you did this in a lab)
+      "Sign-in with role-based access (admin vs member); the API uses JWT",
+      "Secrets live in Azure Key Vault, reached through managed identities, never in the repo",
+      "Azure SQL firewall only accepts the two apps' outbound addresses",
+      "Infrastructure as code (Bicep) plus automated deployment checks of access restrictions",
     ],
-    links: [{ label: "repo", href: "https://github.com/AarushP06/EventTicketing" }],
+    links: [
+      { label: "live", href: "https://u54-2330241-mvc.azurewebsites.net" },
+      { label: "repo", href: "https://github.com/AarushP06/EventTicketing" },
+    ],
   },
   {
     id: "jerseycraze",
