@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #07090b;
+  --color-panel: #0c1013;
+  --color-line: #1a2127;
+  --color-ink: #d7dee4;
+  --color-muted: #6c7882;
+  --color-accent: #4ade80;
+  --color-amber: #f5b942;
+  --color-danger: #f26d6d;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+::selection { background: var(--color-accent); color: #04140a; }
+
+/* faint grid behind everything */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* very subtle scanlines */
+.scanlines::after {
+  content: "";
+  pointer-events: none;
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.012) 0 1px, transparent 1px 3px);
+  z-index: 50;
+}
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 40s linear infinite; }
+
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s steps(1) infinite; }
+
+@keyframes pulse-dot { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+.pulse-dot { animation: pulse-dot 1.6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .caret, .pulse-dot { animation: none; }
+}
+
+/* ID badge photo: green duotone that turns to full colour on hover */
+.badge-photo { filter: grayscale(1) contrast(1.1) brightness(0.9); transition: filter .5s ease; }
+.badge:hover .badge-photo { filter: none; }
+.badge-tint { background: linear-gradient(180deg, rgba(74,222,128,0.18), rgba(7,9,11,0.35)); mix-blend-mode: multiply; transition: opacity .5s ease; }
+.badge:hover .badge-tint { opacity: 0; }
+@keyframes scan { 0% { top: -10%; } 100% { top: 110%; } }
+.scan-line { animation: scan 3.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .scan-line { animation: none; display: none; } }
