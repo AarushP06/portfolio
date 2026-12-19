@@ -20,7 +20,7 @@ const ACCENT = [74, 222, 128]; // matches --color-accent
  * and a click sends a "ping" ring across the grid. Fills its parent (which must be
  * position: relative). Draws nothing extra when the user prefers reduced motion.
  */
-export default function InteractiveGrid({ gap = 30, radius = 160, idlePings = true }: Props) {
+export default function InteractiveGrid({ gap = 30, radius = 180, idlePings = true }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -117,11 +117,11 @@ export default function InteractiveGrid({ gap = 30, radius = 160, idlePings = tr
         d.ox += (tx - d.ox) * 0.15;
         d.oy += (ty - d.oy) * 0.15;
 
-        const size = 1 + glow * 1.8;
+        const size = 1.5 + glow * 2;
         if (glow > 0.02) {
           ctx.fillStyle = `rgba(${ACCENT[0]},${ACCENT[1]},${ACCENT[2]},${0.15 + glow * 0.85})`;
         } else {
-          ctx.fillStyle = "rgba(215,222,228,0.10)";
+          ctx.fillStyle = "rgba(215,222,228,0.16)";
         }
         ctx.fillRect(d.x + d.ox - size / 2, d.y + d.oy - size / 2, size, size);
       }
@@ -150,7 +150,7 @@ export default function InteractiveGrid({ gap = 30, radius = 160, idlePings = tr
     layout();
     if (reduce) {
       // static, quiet grid
-      ctx.fillStyle = "rgba(215,222,228,0.10)";
+      ctx.fillStyle = "rgba(215,222,228,0.16)";
       for (const d of dots) ctx.fillRect(d.x - 0.5, d.y - 0.5, 1, 1);
       return;
     }
