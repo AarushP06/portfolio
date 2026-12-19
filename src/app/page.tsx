@@ -108,10 +108,14 @@ export default function Home() {
         <a href={profile.resume} className="text-ink/80">resume ↗</a>
       </div>
 
-      <main className="lg:pl-64">
+      {/* one interactive dot grid behind the whole page */}
+      <div aria-hidden className="pointer-events-none fixed inset-0 z-0 lg:left-64">
+        <InteractiveGrid />
+      </div>
+
+      <main className="relative z-10 lg:pl-64">
         {/* ───────── HERO ───────── */}
         <section id="whoami" className="relative min-h-screen overflow-hidden border-b border-line px-6 pb-16 pt-10 md:px-12 xl:px-20">
-          <InteractiveGrid />
           <div className="relative z-10 flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-muted">
             <span>{profile.name}® // portfolio</span>
             <span className="flex items-center gap-2">
@@ -137,7 +141,7 @@ export default function Home() {
                   download cv
                 </a>
               </div>
-              <p className="mt-6 font-mono text-xs text-muted">▸ move your mouse over the grid · click to ping</p>
+              <p className="mt-6 font-mono text-xs text-muted">▸ move your mouse anywhere · click empty space to ping</p>
             </div>
             <div data-no-ping>
               <IdBadge />
@@ -260,7 +264,6 @@ export default function Home() {
 
         {/* ───────── CONTACT ───────── */}
         <section id="contact" className="relative overflow-hidden px-6 py-28 md:px-12 xl:px-20">
-          <InteractiveGrid />
           <div className="relative z-10">
           <SectionLabel index={3} name="open channel" />
           <h2 className="text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">
