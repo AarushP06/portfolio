@@ -164,10 +164,10 @@ export const experience: Job[] = [
   },
   {
     org: "Léquipeur",
-    title: "Retail Associate", // VERIFY title
+    title: "Sales Associate",
     period: "Nov 2025 – Present",
     location: "Quartier DIX30, Brossard, QC",
-    summary: "Customer service and sales.",
+    summary: "Advise customers in English and French, turning technical product specs into clear recommendations, as part of a team of 10+ associates.",
   },
 ];
 

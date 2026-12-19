@@ -98,7 +98,7 @@ export default function InteractiveGrid({ gap = 30, radius = 180, idlePings = tr
       // while scrolling, every dot stretches into a streak pointing the way you scroll
       const streak = Math.max(-28, Math.min(28, vel * 2.2));
       const moving = Math.abs(streak) > 0.6;
-      const reach = radius * (1 + boost * 0.4);
+      const reach = radius * (1 + boost * 0.2);
 
       if (idlePings && now - lastIdle > 3800) {
         lastIdle = now;
@@ -118,7 +118,7 @@ export default function InteractiveGrid({ gap = 30, radius = 180, idlePings = tr
           const dist = Math.hypot(dx, dy);
           if (dist < reach) {
             const f = 1 - dist / reach;
-            glow = Math.max(glow, Math.min(1, f * f * (1 + boost)));
+            glow = Math.max(glow, Math.min(1, f * f * (1 + boost * 0.3)));
             const push = f * 10;
             tx += (dx / (dist || 1)) * push;
             ty += (dy / (dist || 1)) * push;
@@ -149,8 +149,8 @@ export default function InteractiveGrid({ gap = 30, radius = 180, idlePings = tr
         const px = d.x + d.ox;
         const py = by + d.oy + streak * 0.35; // dots lead slightly in the scroll direction
         if (moving) {
-          const len = streak * (0.6 + glow * 0.9);
-          ctx.globalAlpha = Math.min(1, Math.abs(streak) / 10);
+          const len = streak * (0.5 + glow * 0.5);
+          ctx.globalAlpha = Math.min(0.35, Math.abs(streak) / 40);
           ctx.fillRect(px - size / 2, Math.min(py, py + len), size * 0.7, Math.abs(len) + size);
           ctx.globalAlpha = 1;
         }
