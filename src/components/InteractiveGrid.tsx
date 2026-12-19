@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-type Ping = { x: number; y: number; t: number; strength: number };
+type Ping = { x: number; y: number; t: number; strength: number }; // y is in grid space (moves with scroll)
 
 type Props = {
   /** px between dots */
@@ -11,6 +11,8 @@ type Props = {
   radius?: number;
   /** fire a soft ping every few seconds when idle */
   idlePings?: boolean;
+  /** how fast the grid scrolls relative to the page (0 = fixed, 1 = same speed) */
+  parallax?: number;
 };
 
 const ACCENT = [74, 222, 128]; // matches --color-accent
@@ -20,7 +22,7 @@ const ACCENT = [74, 222, 128]; // matches --color-accent
  * and a click sends a "ping" ring across the grid. Fills its parent (which must be
  * position: relative). Draws nothing extra when the user prefers reduced motion.
  */
-export default function InteractiveGrid({ gap = 30, radius = 180, idlePings = true }: Props) {
+export default function InteractiveGrid({ gap = 30, radius = 180, idlePings = true, parallax = 0.6 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -39,6 +41,8 @@ export default function InteractiveGrid({ gap = 30, radius = 180, idlePings = tr
     let raf = 0;
     let visible = true;
     let lastIdle = performance.now();
+    let lastScroll = window.scrollY * parallax;
+    let boost = 0;
 
     const layout = () => {
       const r = host.getBoundingClientRect();
@@ -50,7 +54,8 @@ export default function InteractiveGrid({ gap = 30, radius = 180, idlePings = tr
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       dots = [];
-      for (let y = gap / 2; y < h; y += gap)
+      // one extra row above and below so rows can wrap while scrolling
+      for (let y = gap / 2 - gap; y < h + gap; y += gap)
         for (let x = gap / 2; x < w; x += gap) dots.push({ x, y, ox: 0, oy: 0 });
     };
 
@@ -72,30 +77,39 @@ export default function InteractiveGrid({ gap = 30, radius = 180, idlePings = tr
       // don't ping when the click was meant for a link, button or the terminal
       const target = e.target as HTMLElement | null;
       if (target?.closest("a, button, input, textarea, [data-no-ping]")) return;
-      pings.push({ x: p.x, y: p.y, t: performance.now(), strength: 1 });
+      pings.push({ x: p.x, y: p.y + window.scrollY * parallax, t: performance.now(), strength: 1 });
     };
 
     const draw = (now: number) => {
       ctx.clearRect(0, 0, w, h);
 
+      // the grid drifts with the page; scrolling fast makes the cursor's glow stronger
+      const scroll = window.scrollY * parallax;
+      const shift = ((scroll % gap) + gap) % gap;
+      const speed = Math.abs(scroll - lastScroll);
+      lastScroll = scroll;
+      boost += (Math.min(speed / 18, 1) - boost) * 0.2;
+      const reach = radius * (1 + boost * 0.4);
+
       if (idlePings && now - lastIdle > 3800) {
         lastIdle = now;
-        pings.push({ x: Math.random() * w, y: Math.random() * h, t: now, strength: 0.45 });
+        pings.push({ x: Math.random() * w, y: Math.random() * h + scroll, t: now, strength: 0.45 });
       }
       for (let i = pings.length - 1; i >= 0; i--) if (now - pings[i].t > 2600) pings.splice(i, 1);
 
       for (const d of dots) {
+        const by = d.y - shift;
         let glow = 0;
         let tx = 0;
         let ty = 0;
 
         if (mouse.inside) {
           const dx = d.x - mouse.x;
-          const dy = d.y - mouse.y;
+          const dy = by - mouse.y;
           const dist = Math.hypot(dx, dy);
-          if (dist < radius) {
-            const f = 1 - dist / radius;
-            glow = Math.max(glow, f * f);
+          if (dist < reach) {
+            const f = 1 - dist / reach;
+            glow = Math.max(glow, Math.min(1, f * f * (1 + boost)));
             const push = f * 10;
             tx += (dx / (dist || 1)) * push;
             ty += (dy / (dist || 1)) * push;
@@ -105,7 +119,7 @@ export default function InteractiveGrid({ gap = 30, radius = 180, idlePings = tr
         for (const p of pings) {
           const age = now - p.t;
           const ring = age * 0.55; // px per ms
-          const dist = Math.hypot(d.x - p.x, d.y - p.y);
+          const dist = Math.hypot(d.x - p.x, by - (p.y - scroll));
           const band = Math.abs(dist - ring);
           if (band < 26) {
             const fade = 1 - age / 2600;
@@ -123,7 +137,7 @@ export default function InteractiveGrid({ gap = 30, radius = 180, idlePings = tr
         } else {
           ctx.fillStyle = "rgba(215,222,228,0.16)";
         }
-        ctx.fillRect(d.x + d.ox - size / 2, d.y + d.oy - size / 2, size, size);
+        ctx.fillRect(d.x + d.ox - size / 2, by + d.oy - size / 2, size, size);
       }
 
       // faint lines from the cursor to the nearest lit dots, like a network map
@@ -134,10 +148,11 @@ export default function InteractiveGrid({ gap = 30, radius = 180, idlePings = tr
         let links = 0;
         for (const d of dots) {
           if (links >= 6) break;
-          const dist = Math.hypot(d.x - mouse.x, d.y - mouse.y);
+          const by = d.y - shift;
+          const dist = Math.hypot(d.x - mouse.x, by - mouse.y);
           if (dist < gap * 1.6) {
             ctx.moveTo(mouse.x, mouse.y);
-            ctx.lineTo(d.x + d.ox, d.y + d.oy);
+            ctx.lineTo(d.x + d.ox, by + d.oy);
             links++;
           }
         }
@@ -174,7 +189,7 @@ export default function InteractiveGrid({ gap = 30, radius = 180, idlePings = tr
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
     };
-  }, [gap, radius, idlePings]);
+  }, [gap, radius, idlePings, parallax]);
 
   return <canvas ref={canvasRef} aria-hidden className="pointer-events-none absolute inset-0 z-0" />;
 }
