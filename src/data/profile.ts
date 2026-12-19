@@ -40,7 +40,7 @@ export const profile = {
     "Heading to Concordia in Fall 2027 for cybersecurity or data science.",
     "I like systems that are fast, observable, and hard to break.",
   ],
-  email: "APatel2@stu.champlaincollege.qc.ca", // VERIFY: personal email instead?
+  email: "aarushpatel55823@gmail.com",
   github: "https://github.com/AarushP06",
   linkedin: "https://www.linkedin.com/in/aarup2006/",
   resume: "/resume.pdf", // drop your CV PDF into /public/resume.pdf
@@ -165,7 +165,7 @@ export const experience: Job[] = [
   {
     org: "Léquipeur",
     title: "Retail Associate", // VERIFY title
-    period: "", // VERIFY dates
+    period: "Nov 2025 – Present",
     location: "Quartier DIX30, Brossard, QC",
     summary: "Customer service and sales.",
   },
