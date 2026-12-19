@@ -43,6 +43,8 @@ export default function InteractiveGrid({ gap = 30, radius = 180, idlePings = tr
     let lastIdle = performance.now();
     let lastScroll = window.scrollY * parallax;
     let boost = 0;
+    let lastRaw = window.scrollY;
+    let vel = 0; // smoothed scroll velocity, px per frame (negative = scrolling up)
 
     const layout = () => {
       const r = host.getBoundingClientRect();
@@ -89,6 +91,13 @@ export default function InteractiveGrid({ gap = 30, radius = 180, idlePings = tr
       const speed = Math.abs(scroll - lastScroll);
       lastScroll = scroll;
       boost += (Math.min(speed / 18, 1) - boost) * 0.2;
+      const raw = window.scrollY;
+      vel += (raw - lastRaw - vel) * 0.25;
+      lastRaw = raw;
+      if (Math.abs(vel) < 0.05) vel = 0;
+      // while scrolling, every dot stretches into a streak pointing the way you scroll
+      const streak = Math.max(-28, Math.min(28, vel * 2.2));
+      const moving = Math.abs(streak) > 0.6;
       const reach = radius * (1 + boost * 0.4);
 
       if (idlePings && now - lastIdle > 3800) {
@@ -137,7 +146,15 @@ export default function InteractiveGrid({ gap = 30, radius = 180, idlePings = tr
         } else {
           ctx.fillStyle = "rgba(215,222,228,0.16)";
         }
-        ctx.fillRect(d.x + d.ox - size / 2, by + d.oy - size / 2, size, size);
+        const px = d.x + d.ox;
+        const py = by + d.oy + streak * 0.35; // dots lead slightly in the scroll direction
+        if (moving) {
+          const len = streak * (0.6 + glow * 0.9);
+          ctx.globalAlpha = Math.min(1, Math.abs(streak) / 10);
+          ctx.fillRect(px - size / 2, Math.min(py, py + len), size * 0.7, Math.abs(len) + size);
+          ctx.globalAlpha = 1;
+        }
+        ctx.fillRect(px - size / 2, py - size / 2, size, size);
       }
 
       // faint lines from the cursor to the nearest lit dots, like a network map
@@ -152,7 +169,7 @@ export default function InteractiveGrid({ gap = 30, radius = 180, idlePings = tr
           const dist = Math.hypot(d.x - mouse.x, by - mouse.y);
           if (dist < gap * 1.6) {
             ctx.moveTo(mouse.x, mouse.y);
-            ctx.lineTo(d.x + d.ox, by + d.oy);
+            ctx.lineTo(d.x + d.ox, by + d.oy + streak * 0.35);
             links++;
           }
         }
