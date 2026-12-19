@@ -226,9 +226,9 @@ export default function Home() {
               <h2 className="mb-10 text-4xl font-bold tracking-tight md:text-5xl">
                 Tool<span className="text-accent">/chain</span>
               </h2>
-              <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
+              <div className="grid border-l border-t border-line sm:grid-cols-2">
                 {Object.entries(skills).map(([k, v]) => (
-                  <div key={k} className="bg-bg p-5">
+                  <div key={k} className="border-b border-r border-line bg-bg/30 p-5 transition-colors hover:bg-accent/5">
                     <div className="font-mono text-xs uppercase tracking-widest text-accent">{k}</div>
                     <div className="mt-3 text-ink/80">{v.join(" · ")}</div>
                   </div>
