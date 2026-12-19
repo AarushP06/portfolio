@@ -140,6 +140,9 @@ export default function Home() {
                 <a href={profile.resume} target="_blank" rel="noreferrer" className="border border-line px-6 py-3 text-ink transition hover:border-accent hover:text-accent">
                   download cv
                 </a>
+                <a href={profile.resumeFr} target="_blank" rel="noreferrer" className="border border-line px-6 py-3 text-ink transition hover:border-accent hover:text-accent">
+                  cv (fr)
+                </a>
               </div>
               <p className="mt-6 font-mono text-xs text-muted">▸ move your mouse anywhere · click empty space to ping</p>
             </div>

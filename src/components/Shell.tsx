@@ -26,7 +26,7 @@ function run(raw: string): Line[] {
           ["ls projects", "list projects"],
           ["open <name>", "jump to a project (e.g. open quantlab)"],
           ["skills", "tech I use"],
-          ["resume", "download my CV"],
+          ["resume [fr]", "download my CV (EN or FR)"],
           ["contact", "how to reach me"],
           ["clear", "clear the screen"],
         ].map(([c, d]) => ({
@@ -77,8 +77,11 @@ function run(raw: string): Line[] {
         ),
       }));
     case "resume":
-      window.open(profile.resume, "_blank");
-      return [{ kind: "ok", content: "opening resume.pdf…" }];
+    case "cv": {
+      const fr = arg === "fr";
+      window.open(fr ? profile.resumeFr : profile.resume, "_blank");
+      return [{ kind: "ok", content: `opening ${fr ? "resume-fr.pdf" : "resume.pdf"}…` }];
+    }
     case "contact":
       return [
         { kind: "out", content: <a className="underline hover:text-accent" href={`mailto:${profile.email}`}>{profile.email}</a> },

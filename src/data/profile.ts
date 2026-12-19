@@ -43,7 +43,8 @@ export const profile = {
   email: "aarushpatel55823@gmail.com",
   github: "https://github.com/AarushP06",
   linkedin: "https://www.linkedin.com/in/aarup2006/",
-  resume: "/resume.pdf", // drop your CV PDF into /public/resume.pdf
+  resume: "/resume.pdf",
+  resumeFr: "/resume-fr.pdf",
   // Put a photo at /public/me.jpg (portrait, about 800x1000). Set to "" to show initials instead.
   photo: "/me.jpg",
 };

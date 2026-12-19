@@ -71,7 +71,9 @@ npm run build    # static site in ./out
 
 ## Editing content
 
-Projects, experience, skills, education, certifications and links are all in `src/data/profile.ts`, so updating the site doesn't mean touching the components. To enable the resume buttons, add a CV at `public/resume.pdf`.
+Projects, experience, skills, education, certifications and links are all in `src/data/profile.ts`, so updating the site doesn't mean touching the components.
+
+The CVs are `public/resume.pdf` (English) and `public/resume-fr.pdf` (French). Their LaTeX sources are in `cv/`; rebuild them with `xelatex` and copy the PDFs into `public/`.
 
 ## Deployment
 
