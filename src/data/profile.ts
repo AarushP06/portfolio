@@ -166,7 +166,7 @@ export const experience: Job[] = [
     org: "Léquipeur",
     title: "Retail Associate", // VERIFY title
     period: "", // VERIFY dates
-    location: "QC",
+    location: "Quartier DIX30, Brossard, QC",
     summary: "Customer service and sales.",
   },
 ];
