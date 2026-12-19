@@ -187,6 +187,8 @@ export const education = [
 
 export const certs = [
   // Only list a cert as earned once you've passed the exam.
+  { name: "Applied AI Certificate — Champlain College", status: "earned" },
+  { name: "Generative AI — Ethical Practices & Technical Insights", status: "earned" },
   { name: "AWS Certified Cloud Practitioner", status: "planned" },
   { name: "AWS Solutions Architect – Associate", status: "planned" },
 ];
