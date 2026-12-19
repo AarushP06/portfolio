@@ -1,6 +1,7 @@
 import Sidebar from "@/components/Sidebar";
 import Shell from "@/components/Shell";
 import IdBadge from "@/components/IdBadge";
+import InteractiveGrid from "@/components/InteractiveGrid";
 import DecryptedText from "@/components/DecryptedText";
 import ConsoleEgg from "@/components/ConsoleEgg";
 import {
@@ -109,15 +110,16 @@ export default function Home() {
 
       <main className="lg:pl-64">
         {/* ───────── HERO ───────── */}
-        <section id="whoami" className="relative min-h-screen border-b border-line px-6 pb-16 pt-10 md:px-12 xl:px-20">
-          <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-muted">
+        <section id="whoami" className="relative min-h-screen overflow-hidden border-b border-line px-6 pb-16 pt-10 md:px-12 xl:px-20">
+          <InteractiveGrid />
+          <div className="relative z-10 flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-muted">
             <span>{profile.name}® // portfolio</span>
             <span className="flex items-center gap-2">
               <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" /> system: online
             </span>
           </div>
 
-          <div className="mt-16 grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_300px] xl:mt-20 xl:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="relative z-10 mt-16 grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_300px] xl:mt-20 xl:grid-cols-[minmax(0,1fr)_340px]">
             <div>
               <p className="font-mono text-sm text-accent">&gt; {profile.role.toLowerCase()}</p>
               <h1 className="mt-6 text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl 2xl:text-8xl">
@@ -135,10 +137,13 @@ export default function Home() {
                   download cv
                 </a>
               </div>
+              <p className="mt-6 font-mono text-xs text-muted">▸ move your mouse over the grid · click to ping</p>
             </div>
-            <IdBadge />
+            <div data-no-ping>
+              <IdBadge />
+            </div>
           </div>
-          <div className="mt-16">
+          <div className="relative z-10 mt-16" data-no-ping>
             <Shell />
           </div>
         </section>
@@ -254,7 +259,9 @@ export default function Home() {
         </section>
 
         {/* ───────── CONTACT ───────── */}
-        <section id="contact" className="px-6 py-28 md:px-12 xl:px-20">
+        <section id="contact" className="relative overflow-hidden px-6 py-28 md:px-12 xl:px-20">
+          <InteractiveGrid />
+          <div className="relative z-10">
           <SectionLabel index={3} name="open channel" />
           <h2 className="text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">
             Let&apos;s <DecryptedText text="/connect." className="text-accent" />
@@ -279,6 +286,7 @@ export default function Home() {
             <span>next.js · typescript · no trackers</span>
             <span>psst — open the console</span>
           </footer>
+          </div>
         </section>
       </main>
     </>
