@@ -1,7 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 //  All site content lives here. Edit this file, not the components.
-//  Lines marked  // VERIFY  are drafts — confirm or rewrite them
-//  before publishing so everything on the site is accurate.
+//  Keep everything here accurate: only list what you actually built or earned.
 // ─────────────────────────────────────────────────────────────
 
 export type Link = { label: string; href: string };
@@ -68,11 +67,12 @@ export const projects: Project[] = [
     status: "in-progress",
     summary:
       "Notification of Obituary & Transfer of Information — a system for Sun Life Financial that flags deceased pension clients by matching obituary data to client profiles.",
-    stack: ["TypeScript", "React", "REST API", "Jira / Scrum"], // VERIFY stack
+    stack: ["Java 21", "Spring Boot", "React", "TypeScript", "PostgreSQL", "Auth0", "Docker", "GitHub Actions"],
     role: "Owns the statistics dashboard use case (View Dashboard); C4 architecture diagrams; sprint planning.",
     securityNotes: [
-      "Handles sensitive personal data → designed around least-privilege access to client records", // VERIFY
-      "Investigation and dispute flows keep an audit trail of status changes", // VERIFY
+      "Auth0 sign-in with JWT and role-based access (client, employee, manager); unknown roles get no access",
+      "HTTPS through a Caddy proxy; only the proxy is exposed and the database sits on an internal network",
+      "Synthetic data only in development, and every pull request needs approval and passing CI before merging",
     ],
     links: [{ label: "repo", href: "https://github.com/AarushP06/Notify" }],
   },
@@ -104,11 +104,10 @@ export const projects: Project[] = [
     role: "Solo project — design, data pipeline, backtest engine, deployment.",
     securityNotes: [
       "Containerized with Docker for reproducible runs",
-      "Static dashboard deployment — no exposed backend surface", // VERIFY
     ],
     links: [
       { label: "live", href: "https://quantlab-backtester.vercel.app" },
-      { label: "repo", href: "https://github.com/AarushP06/quantlab-backtester" }, // VERIFY URL
+      { label: "repo", href: "https://github.com/AarushP06/quantlab-backtester" },
     ],
   },
   {
