@@ -4,8 +4,6 @@ A security-console themed personal portfolio, built with **Next.js**, **TypeScri
 
 I'm a Computer Science Technology student at Champlain College Saint-Lambert (DEC, June 2027), heading to Concordia in Fall 2027 for cybersecurity or data science. This site shows my projects, experience and stack.
 
-![Portfolio screenshot](public/me.jpg)
-
 ## Features
 
 - **Interactive terminal**: type `help`, `whoami`, `ls projects`, `open <project>`, `skills`, `contact` or `resume`. Arrow keys recall earlier commands.
