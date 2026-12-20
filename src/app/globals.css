@@ -51,11 +51,10 @@ body {
   .animate-marquee, .caret, .pulse-dot { animation: none; }
 }
 
-/* ID badge photo: green duotone that turns to full colour on hover */
-.badge-photo { filter: grayscale(1) contrast(1.1) brightness(0.9); transition: filter .5s ease; }
-.badge:hover .badge-photo { filter: none; }
-.badge-tint { background: linear-gradient(180deg, rgba(74,222,128,0.18), rgba(7,9,11,0.35)); mix-blend-mode: multiply; transition: opacity .5s ease; }
-.badge:hover .badge-tint { opacity: 0; }
+/* ID badge photo: full colour, with a slight zoom on hover */
+.badge-photo { transition: transform .6s ease; }
+.badge:hover .badge-photo { transform: scale(1.03); }
+.badge-tint { display: none; }
 @keyframes scan { 0% { top: -10%; } 100% { top: 110%; } }
 .scan-line { animation: scan 3.2s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .scan-line { animation: none; display: none; } }
