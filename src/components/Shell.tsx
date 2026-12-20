@@ -78,9 +78,22 @@ function run(raw: string): Line[] {
       }));
     case "resume":
     case "cv": {
-      const fr = arg === "fr";
-      window.open(fr ? profile.resumeFr : profile.resume, "_blank");
-      return [{ kind: "ok", content: `opening ${fr ? "resume-fr.pdf" : "resume.pdf"}…` }];
+      const fr = ["fr", "french", "francais", "français"].includes(arg);
+      const href = fr ? profile.resumeFr : profile.resume;
+      const name = fr ? "resume-fr.pdf" : "resume.pdf";
+      const opened = window.open(href, "_blank");
+      if (opened) opened.opener = null;
+      return [
+        { kind: "ok", content: opened === null ? `${name} is ready:` : `opening ${name}…` },
+        {
+          kind: "out",
+          content: (
+            <a className="underline hover:text-accent" href={href} target="_blank" rel="noreferrer">
+              ▸ click here if it didn&apos;t open
+            </a>
+          ),
+        },
+      ];
     }
     case "contact":
       return [
@@ -117,7 +130,9 @@ export default function Shell() {
       setLines([]);
       return;
     }
-    setLines((prev) => [...prev, { kind: "in", content: cmd }, ...run(cmd)]);
+    // run the command right here, inside the keypress, so the browser lets it open new tabs
+    const out = run(cmd);
+    setLines((prev) => [...prev, { kind: "in", content: cmd }, ...out]);
   };
 
   // Type out the boot commands once the shell is visible.
