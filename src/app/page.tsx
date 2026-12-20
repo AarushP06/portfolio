@@ -94,8 +94,8 @@ function CaseFile({ p, i }: { p: Project; i: number }) {
 }
 
 export default function Home() {
-  const featured = projects.slice(0, 4);
-  const archive = projects.slice(4);
+  const featured = projects;
+  const archive: Project[] = [];
 
   return (
     <>

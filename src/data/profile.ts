@@ -80,7 +80,7 @@ export const projects: Project[] = [
     id: "petclinic",
     name: "Champlain Pet Clinic",
     year: "2026",
-    status: "active",
+    status: "shipped",
     summary:
       "Large multi-team microservices platform. I'm on the PROD (products) team: shipping features, seeding data, and reviewing pull requests across services.",
     stack: ["Java", "Spring Boot", "React", "Docker", "Microservices"],
@@ -132,24 +132,14 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "jerseycraze",
-    name: "Jersey Craze",
-    year: "2025", // VERIFY year
-    status: "shipped",
-    summary: "Full-stack e-commerce store for sports jerseys.",
-    stack: ["Java", "Spring Boot", "React", "MySQL"],
-    role: "Full-stack developer.", // VERIFY
-    securityNotes: [],
-    links: [],
-  },
-  {
     id: "swiftrover",
     name: "IoT SwiftRover",
     year: "2025", // VERIFY year
     status: "shipped",
-    summary: "IoT rover project.", // VERIFY: add a real one-line description
-    stack: ["IoT"], // VERIFY
-    role: "", // VERIFY
+    summary:
+      "Autonomous Raspberry Pi robot with PID line following, streaming live MQTT telemetry to a cloud dashboard and a Flask web app for remote driving.",
+    stack: ["Python", "Raspberry Pi", "Flask", "MQTT", "PostgreSQL (Neon)", "Render"],
+    role: "Robot control, telemetry pipeline and the remote-driving web app.", // VERIFY: team or solo, and your exact part
     securityNotes: [],
     links: [],
   },
