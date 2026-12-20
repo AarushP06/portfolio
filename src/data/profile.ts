@@ -139,11 +139,9 @@ export const projects: Project[] = [
     summary:
       "Raspberry Pi robot that follows a black line with IR sensors, avoids obstacles with an ultrasonic sensor, and streams live MQTT telemetry to an Adafruit IO dashboard, with a Flask web app for remote monitoring and control.",
     stack: ["Python", "Raspberry Pi", "MQTT", "Adafruit IO", "Flask", "PostgreSQL (Neon)", "Render"],
-    role: "Hardware and testing · team of 2 · IoT course, Fall 2025.",
-    securityNotes: ["API keys and pin settings kept in a separate config file, out of the source code"],
+    role: "",
+    securityNotes: [],
     links: [
-      { label: "live", href: "https://swiftrover.onrender.com" },
-      { label: "demo video", href: "https://www.youtube.com/shorts/C6nwZ4KSzSc" },
       { label: "repo", href: "https://github.com/AarushP06/SwiftRover" },
     ],
   },
