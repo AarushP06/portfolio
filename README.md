@@ -2,6 +2,8 @@
 
 A security-console themed personal portfolio, built with **Next.js**, **TypeScript** and **Tailwind CSS**, and deployed on **Vercel** as a fully static site.
 
+**Live site:** https://aarushp-dev.vercel.app
+
 I'm a Computer Science Technology student at Champlain College Saint-Lambert (DEC, June 2027), heading to Concordia in Fall 2027 for cybersecurity or data science. This site shows my projects, experience and stack.
 
 ## Features
